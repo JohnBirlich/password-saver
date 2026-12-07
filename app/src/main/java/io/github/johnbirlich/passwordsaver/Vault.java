@@ -21,15 +21,21 @@ import javax.crypto.spec.SecretKeySpec;
  */
 public final class Vault {
     public static final class Entry {
-        public String name, login, password;
+        public String name, login, password, url, note;
         public Entry(String name, String login, String password) {
+            this(name, login, password, "", "");
+        }
+
+        public Entry(String name, String login, String password, String url, String note) {
+            this.url = url;
+            this.note = note;
             this.name = name;
             this.login = login;
             this.password = password;
         }
     }
 
-    private static final byte VERSION = 1;
+    private static final byte VERSION = 2; // 1 had no url and note
     private static final int ITERATIONS = 600_000, SALT = 16, IV = 12, HEADER = 1 + SALT + IV;
     private static final SecureRandom RANDOM = new SecureRandom();
 
@@ -49,14 +55,20 @@ public final class Vault {
     }
 
     public static Vault open(byte[] data, char[] password) throws GeneralSecurityException, IOException {
-        if (data.length < HEADER || data[0] != VERSION) throw new IOException("Unknown vault format");
+        if (data.length < HEADER || data[0] < 1 || data[0] > VERSION) throw new IOException("Unknown vault format");
         byte[] salt = Arrays.copyOfRange(data, 1, 1 + SALT);
         Vault vault = new Vault(derive(password, salt), salt);
-        Cipher cipher = vault.cipher(Cipher.DECRYPT_MODE, Arrays.copyOfRange(data, 1 + SALT, HEADER));
+        byte version = data[0];
+        Cipher cipher = vault.cipher(Cipher.DECRYPT_MODE, Arrays.copyOfRange(data, 1 + SALT, HEADER), version);
         byte[] plain = cipher.doFinal(data, HEADER, data.length - HEADER);
         try (DataInputStream in = new DataInputStream(new ByteArrayInputStream(plain))) {
             for (int n = in.readInt(); n > 0; n--) {
-                vault.entries.add(new Entry(in.readUTF(), in.readUTF(), in.readUTF()));
+                Entry e = new Entry(in.readUTF(), in.readUTF(), in.readUTF());
+                if (version >= 2) {
+                    e.url = in.readUTF();
+                    e.note = in.readUTF();
+                }
+                vault.entries.add(e);
             }
         }
         return vault;
@@ -70,11 +82,13 @@ public final class Vault {
                 out.writeUTF(e.name);
                 out.writeUTF(e.login);
                 out.writeUTF(e.password);
+                out.writeUTF(e.url);
+                out.writeUTF(e.note);
             }
         }
         byte[] iv = new byte[IV];
         RANDOM.nextBytes(iv); // new IV on every save
-        byte[] encrypted = cipher(Cipher.ENCRYPT_MODE, iv).doFinal(plain.toByteArray());
+        byte[] encrypted = cipher(Cipher.ENCRYPT_MODE, iv, VERSION).doFinal(plain.toByteArray());
         return ByteBuffer.allocate(HEADER + encrypted.length)
                 .put(VERSION).put(salt).put(iv).put(encrypted).array();
     }
@@ -86,10 +100,10 @@ public final class Vault {
         return result.toString();
     }
 
-    private Cipher cipher(int mode, byte[] iv) throws GeneralSecurityException {
+    private Cipher cipher(int mode, byte[] iv, byte version) throws GeneralSecurityException {
         Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
         cipher.init(mode, key, new GCMParameterSpec(128, iv));
-        cipher.updateAAD(new byte[] {VERSION});
+        cipher.updateAAD(new byte[] {version});
         return cipher;
     }
 

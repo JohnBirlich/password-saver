@@ -26,4 +26,18 @@
     <string name="copied">Пароль скопирован</string>
     <string name="name_required">Введите название</string>
     <string name="save_failed">Не удалось сохранить</string>
+    <string name="search">Поиск</string>
+    <string name="url">Сайт</string>
+    <string name="note">Заметка</string>
+    <string name="import_csv">Импорт</string>
+    <string name="export_csv">Экспорт</string>
+    <string name="show">Показать / скрыть пароль</string>
+    <string name="export_warning">Файл CSV НЕ зашифрован: любой, кто его откроет, увидит все пароли. Удалите его сразу после использования. Потребуется снова ввести мастер-пароль.</string>
+    <string name="import_hint">Выберите CSV-файл из Edge, Chrome или другого менеджера. Потребуется снова ввести мастер-пароль.</string>
+    <string name="continue_button">Продолжить</string>
+    <string name="imported">Импортировано: %1$d, пропущено: %2$d. Теперь удалите CSV-файл.</string>
+    <string name="exported">Экспортировано. Файл не зашифрован.</string>
+    <string name="import_failed">Не удалось прочитать CSV-файл</string>
+    <string name="export_failed">Не удалось экспортировать</string>
+    <string name="nothing_found">Ничего не найдено</string>
 </resources>

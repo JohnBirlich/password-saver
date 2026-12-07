@@ -1,0 +1,9 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="22dp" />
+            <gradient android:angle="270" android:startColor="#5AC8FA" android:endColor="#0A5BE0" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/ic_foreground" />
+</layer-list>

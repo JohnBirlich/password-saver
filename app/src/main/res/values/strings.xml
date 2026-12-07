@@ -26,4 +26,18 @@
     <string name="copied">Password copied</string>
     <string name="name_required">Enter a name</string>
     <string name="save_failed">Could not save</string>
+    <string name="search">Search</string>
+    <string name="url">Website</string>
+    <string name="note">Note</string>
+    <string name="import_csv">Import</string>
+    <string name="export_csv">Export</string>
+    <string name="show">Show / hide password</string>
+    <string name="export_warning">The CSV file is NOT encrypted: anyone who opens it sees all your passwords. Delete it as soon as you are done. You will be asked to unlock again.</string>
+    <string name="import_hint">Choose a CSV file exported from Edge, Chrome or another manager. You will be asked to unlock again.</string>
+    <string name="continue_button">Continue</string>
+    <string name="imported">Imported: %1$d, skipped: %2$d. Now delete the CSV file.</string>
+    <string name="exported">Exported. The file is not encrypted.</string>
+    <string name="import_failed">Could not read this CSV file</string>
+    <string name="export_failed">Could not export</string>
+    <string name="nothing_found">Nothing found</string>
 </resources>
