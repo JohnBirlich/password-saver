@@ -34,10 +34,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: password-saver-debug
-      - run: >
-          gh release create "$GITHUB_REF_NAME" app-debug.apk
-          --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease
-          --title "Password Saver $GITHUB_REF_NAME"
-          --notes "Test build (debug-signed), not yet tested on a device. Do not store your only copy of a password: there is no backup, and updating may require uninstalling, which erases the vault. Тестовая сборка: не храните здесь единственную копию паролей."
+      - run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" app-debug.apk --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" app-debug.apk --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+              --title "Password Saver $GITHUB_REF_NAME" \
+              --notes "Test build (debug-signed). Do not store your only copy of a password. Тестовая сборка: не храните здесь единственную копию паролей."
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
