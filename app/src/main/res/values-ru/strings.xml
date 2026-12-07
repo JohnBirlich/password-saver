@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Хранитель паролей</string>
+    <string name="create_title">Придумайте мастер-пароль</string>
+    <string name="unlock_title">Откройте хранилище</string>
+    <string name="master_password">Мастер-пароль</string>
+    <string name="repeat_password">Повторите пароль</string>
+    <string name="create">Создать</string>
+    <string name="unlock">Открыть</string>
+    <string name="too_short">Минимум 8 символов</string>
+    <string name="mismatch">Пароли не совпадают</string>
+    <string name="wrong_password">Неверный пароль или хранилище повреждено</string>
+    <string name="working">Подождите…</string>
+    <string name="warning">Если вы забудете мастер-пароль, восстановить данные будет невозможно.</string>
+    <string name="add">Добавить</string>
+    <string name="lock">Заблокировать</string>
+    <string name="empty">Записей пока нет</string>
+    <string name="name">Название</string>
+    <string name="login">Логин</string>
+    <string name="password">Пароль</string>
+    <string name="generate">Сгенерировать пароль</string>
+    <string name="save">Сохранить</string>
+    <string name="cancel">Отмена</string>
+    <string name="delete">Удалить</string>
+    <string name="delete_confirm">Удалить эту запись?</string>
+    <string name="copy">Скопировать пароль</string>
+    <string name="copied">Пароль скопирован</string>
+    <string name="name_required">Введите название</string>
+    <string name="save_failed">Не удалось сохранить</string>
+</resources>

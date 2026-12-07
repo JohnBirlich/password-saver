@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Password Saver</string>
+    <string name="create_title">Create a master password</string>
+    <string name="unlock_title">Unlock your vault</string>
+    <string name="master_password">Master password</string>
+    <string name="repeat_password">Repeat password</string>
+    <string name="create">Create</string>
+    <string name="unlock">Unlock</string>
+    <string name="too_short">Use at least 8 characters</string>
+    <string name="mismatch">Passwords do not match</string>
+    <string name="wrong_password">Wrong password or damaged vault</string>
+    <string name="working">Please wait…</string>
+    <string name="warning">If you forget the master password, your data cannot be recovered.</string>
+    <string name="add">Add</string>
+    <string name="lock">Lock</string>
+    <string name="empty">No entries yet</string>
+    <string name="name">Name</string>
+    <string name="login">Login</string>
+    <string name="password">Password</string>
+    <string name="generate">Generate password</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+    <string name="delete_confirm">Delete this entry?</string>
+    <string name="copy">Copy password</string>
+    <string name="copied">Password copied</string>
+    <string name="name_required">Enter a name</string>
+    <string name="save_failed">Could not save</string>
+</resources>
